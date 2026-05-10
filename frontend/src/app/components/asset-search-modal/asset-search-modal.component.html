@@ -1,0 +1,110 @@
+<div
+  class="overlay-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Add asset panel"
+  (click)="onBackdropClick($event)"
+  (keydown)="onKeydown($event)"
+  tabindex="-1"
+>
+  <div class="modal glass-card">
+
+    <!-- Header -->
+    <div class="modal-header">
+      <h2 class="modal-title">Add Asset</h2>
+      <button
+        id="modal-close-btn"
+        class="btn-icon"
+        (click)="close.emit()"
+        aria-label="Close"
+      >✕</button>
+    </div>
+
+    <!-- Search input -->
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input
+        id="asset-search-input"
+        class="input search-input"
+        type="search"
+        placeholder="Search ticker or name (e.g. BTC, Intel…)"
+        [value]="query()"
+        (input)="onQueryChange($any($event.target).value)"
+        autofocus
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Search for asset"
+      />
+    </div>
+
+    <!-- Limit warning -->
+    @if (layout.isFull()) {
+      <div class="limit-warning">
+        ⚠ Dashboard is full (10 panels max). Remove a panel first.
+      </div>
+    }
+
+    <!-- Results -->
+    <div class="results-scroll">
+
+      <!-- Stocks section -->
+      @if (stocks().length > 0) {
+        <div class="results-group">
+          <div class="results-group-label">
+            <span class="group-dot stock-dot"></span>Stocks (NASDAQ / NYSE)
+          </div>
+          @for (asset of stocks(); track asset.id) {
+            <button
+              class="result-item"
+              [class.already-added]="addedIds().has(asset.id)"
+              [disabled]="addedIds().has(asset.id) || layout.isFull()"
+              (click)="addAsset(asset)"
+              [id]="'add-' + asset.id"
+            >
+              <span class="result-ticker">{{ asset.ticker }}</span>
+              <span class="result-name">{{ asset.name }}</span>
+              <span class="result-currency">{{ asset.defaultCurrency }}</span>
+              @if (addedIds().has(asset.id)) {
+                <span class="result-added-badge">✓ Added</span>
+              }
+            </button>
+          }
+        </div>
+      }
+
+      <!-- Crypto section -->
+      @if (crypto().length > 0) {
+        <div class="results-group">
+          <div class="results-group-label">
+            <span class="group-dot crypto-dot"></span>Cryptocurrency
+          </div>
+          @for (asset of crypto(); track asset.id) {
+            <button
+              class="result-item"
+              [class.already-added]="addedIds().has(asset.id)"
+              [disabled]="addedIds().has(asset.id) || layout.isFull()"
+              (click)="addAsset(asset)"
+              [id]="'add-' + asset.id"
+            >
+              <span class="result-ticker">{{ asset.ticker }}</span>
+              <span class="result-name">{{ asset.name }}</span>
+              <span class="result-currency">{{ asset.defaultCurrency }}</span>
+              @if (addedIds().has(asset.id)) {
+                <span class="result-added-badge">✓ Added</span>
+              }
+            </button>
+          }
+        </div>
+      }
+
+      <!-- No results -->
+      @if (stocks().length === 0 && crypto().length === 0) {
+        <div class="no-results">
+          <span>No assets found for "<strong>{{ query() }}</strong>"</span>
+          <p>Try a ticker symbol like <code>AAPL</code> or a name like <code>Bitcoin</code>.</p>
+        </div>
+      }
+    </div>
+
+  </div>
+</div>

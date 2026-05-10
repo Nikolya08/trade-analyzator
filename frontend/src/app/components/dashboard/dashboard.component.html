@@ -1,0 +1,67 @@
+<!-- ── App Header ─────────────────────────────────────────────── -->
+<header class="app-header">
+  <div class="header-brand">
+    <span class="header-logo">◈</span>
+    <span class="header-title">Trade Analyzator</span>
+    <span class="header-subtitle">{{ layout.panelCount() }} / 10 panels</span>
+  </div>
+
+  <div class="header-actions">
+    <app-currency-toggle></app-currency-toggle>
+
+    <button
+      id="btn-reset-panels"
+      class="btn btn-ghost"
+      (click)="layout.resetToDefaults()"
+      title="Reset to default 10 panels"
+    >
+      ↺ Reset
+    </button>
+
+    <button
+      id="btn-add-panel"
+      class="btn btn-primary"
+      (click)="openSearch()"
+      [disabled]="layout.isFull()"
+      [title]="layout.isFull() ? 'Maximum 10 panels reached' : 'Add asset panel'"
+    >
+      <span>+</span> Add Asset
+    </button>
+  </div>
+</header>
+
+<!-- ── Dashboard Grid ─────────────────────────────────────────── -->
+<main
+  class="dashboard-grid"
+  cdkDropList
+  cdkDropListOrientation="mixed"
+  [cdkDropListData]="layout.panels()"
+  (cdkDropListDropped)="onDrop($event)"
+>
+  @for (panel of layout.panels(); track trackPanel($index, panel)) {
+    <app-chart-panel
+      [panel]="panel"
+      cdkDrag
+      [cdkDragData]="panel"
+      class="panel-drag-item"
+    >
+      <!-- Custom drag handle preview -->
+      <div *cdkDragPlaceholder class="drag-placeholder"></div>
+    </app-chart-panel>
+  }
+
+  <!-- Empty state when no panels -->
+  @if (layout.panelCount() === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">◈</div>
+      <h2>No panels yet</h2>
+      <p>Click <strong>+ Add Asset</strong> to start tracking stocks and crypto.</p>
+      <button class="btn btn-primary" (click)="openSearch()">+ Add Asset</button>
+    </div>
+  }
+</main>
+
+<!-- ── Asset Search Modal ─────────────────────────────────────── -->
+@if (isSearchOpen()) {
+  <app-asset-search-modal (close)="closeSearch()"></app-asset-search-modal>
+}

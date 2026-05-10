@@ -1,0 +1,84 @@
+<!-- ── Panel Header ────────────────────────────────────────────── -->
+<div class="panel glass-card">
+
+  <div class="panel-header">
+    <div class="panel-identity">
+      <span class="panel-type-dot" [class.crypto]="panel.asset.type === 'crypto'"></span>
+      <span class="panel-ticker">{{ panel.asset.ticker }}</span>
+      <span class="panel-name">{{ panel.asset.name }}</span>
+    </div>
+
+    <div class="panel-header-right">
+      <!-- drag handle -->
+      <span class="drag-handle" title="Drag to reorder">⠿</span>
+      <button
+        class="btn-icon"
+        id="remove-panel-{{ panel.id }}"
+        (click)="removePanel()"
+        title="Remove panel"
+        aria-label="Remove {{ panel.asset.ticker }} panel"
+      >✕</button>
+    </div>
+  </div>
+
+  <!-- ── Price & Change ────────────────────────────────────────── -->
+  <div class="panel-price-row">
+    @if (isLoading()) {
+      <div class="skeleton price-skeleton"></div>
+    } @else if (!hasError()) {
+      <span class="current-price">{{ currentPrice() }}</span>
+      @if (changePercent() !== null) {
+        <span
+          class="badge"
+          [class.badge-positive]="isPositive()"
+          [class.badge-negative]="!isPositive()"
+        >
+          {{ isPositive() ? '▲' : '▼' }}
+          {{ changePercent()! | number:'1.2-2' }}%
+        </span>
+      }
+    } @else {
+      <span class="error-price">—</span>
+    }
+  </div>
+
+  <!-- ── Chart container ───────────────────────────────────────── -->
+  <div class="chart-wrapper">
+    @if (isLoading()) {
+      <div class="chart-skeleton skeleton"></div>
+    } @else if (hasError()) {
+      <div class="chart-error">
+        <span>⚠ Failed to load data</span>
+        <button class="btn btn-ghost" (click)="retryLoad()">Retry</button>
+      </div>
+    }
+    <!-- TradingView chart mounts here — always in DOM for chart init -->
+    <div
+      #chartContainer
+      class="chart-canvas"
+      [class.hidden]="isLoading() || hasError()"
+    ></div>
+  </div>
+
+  <!-- ── Interval selector & source badge ─────────────────────── -->
+  <div class="panel-footer">
+    <div class="interval-tabs" role="group" aria-label="Select chart interval">
+      @for (iv of intervals; track iv) {
+        <button
+          class="interval-tab"
+          [class.active]="panel.interval === iv"
+          (click)="setInterval(iv)"
+          [id]="'interval-' + panel.id + '-' + iv"
+          [attr.aria-pressed]="panel.interval === iv"
+        >{{ iv }}</button>
+      }
+    </div>
+
+    @if (sourceBadge()) {
+      <span class="source-badge" [title]="'Data: ' + sourceBadge()">
+        {{ sourceBadge() === 'alphavantage' ? 'AV' : sourceBadge() === 'yahoo' ? 'YF' : 'CG' }}
+      </span>
+    }
+  </div>
+
+</div>

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/components/currency-toggle/currency-toggle.component.css"],
+  "sourcesContent": [".currency-toggle {\n  display: flex;\n  gap: 2px;\n  background: rgba(0,0,0,0.3);\n  padding: 3px;\n  border-radius: var(--radius-sm);\n  border: 1px solid var(--border-subtle);\n}\n\n.currency-btn {\n  padding: 4px 12px;\n  border: none;\n  background: transparent;\n  color: var(--text-muted);\n  font-family: var(--font-mono);\n  font-size: 0.75rem;\n  font-weight: 600;\n  letter-spacing: 0.05em;\n  cursor: pointer;\n  border-radius: 4px;\n  transition: all var(--transition-fast);\n}\n\n.currency-btn:hover:not(.active) {\n  color: var(--text-secondary);\n  background: rgba(255,255,255,0.04);\n}\n\n.currency-btn.active {\n  background: var(--accent-gradient);\n  color: #fff;\n  box-shadow: 0 1px 8px var(--accent-glow);\n}\n"],
+  "mappings": ";AAAA,CAAC;AACC,WAAS;AACT,OAAK;AACL,cAAY,KAAK,CAAC,EAAC,CAAC,EAAC,CAAC,EAAC;AACvB,WAAS;AACT,iBAAe,IAAI;AACnB,UAAQ,IAAI,MAAM,IAAI;AACxB;AAEA,CAAC;AACC,WAAS,IAAI;AACb,UAAQ;AACR,cAAY;AACZ,SAAO,IAAI;AACX,eAAa,IAAI;AACjB,aAAW;AACX,eAAa;AACb,kBAAgB;AAChB,UAAQ;AACR,iBAAe;AACf,cAAY,IAAI,IAAI;AACtB;AAEA,CAdC,YAcY,MAAM,KAAK,CAAC;AACvB,SAAO,IAAI;AACX,cAAY,KAAK,GAAG,EAAC,GAAG,EAAC,GAAG,EAAC;AAC/B;AAEA,CAnBC,YAmBY,CALY;AAMvB,cAAY,IAAI;AAChB,SAAO;AACP,cAAY,EAAE,IAAI,IAAI,IAAI;AAC5B;",
+  "names": []
+}

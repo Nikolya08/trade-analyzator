@@ -1,0 +1,11 @@
+<div class="currency-toggle" role="group" aria-label="Select display currency">
+  @for (c of currencies; track c) {
+    <button
+      class="currency-btn"
+      [class.active]="currencyService.activeCurrency() === c"
+      (click)="select(c)"
+      [id]="'currency-btn-' + c"
+      [attr.aria-pressed]="currencyService.activeCurrency() === c"
+    >{{ c }}</button>
+  }
+</div>

@@ -1,0 +1,24 @@
+# ── Node.js ────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Environment secrets ────────────────────────────────────
+backend/.env
+.env
+
+# ── Angular build output (tracked for GitHub Pages) ────────
+# docs/ is intentionally NOT ignored — it's pushed to GitHub Pages
+frontend/.angular/
+frontend/dist/
+
+# ── OS artifacts ───────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Editor ─────────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.user
