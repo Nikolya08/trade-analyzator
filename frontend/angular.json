@@ -17,7 +17,10 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
-            "outputPath": "../docs",
+            "outputPath": {
+              "base": "../docs",
+              "browser": "."
+            },
             "polyfills": [
               "zone.js"
             ],
@@ -35,6 +38,11 @@
           "configurations": {
             "production": {
               "baseHref": "/trade-analyzator/",
+              "optimization": {
+                "scripts": true,
+                "styles": true,
+                "fonts": false
+              },
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
