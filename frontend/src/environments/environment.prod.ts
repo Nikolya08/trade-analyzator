@@ -10,5 +10,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
 export const environment = {
   production: true,
-  apiUrl: 'YOUR_BACKEND_URL', // ← replace this with your Railway or Render URL
+  apiUrl: 'https://trade-analyzator-production.up.railway.app', // ← replace this with your Railway or Render URL
 };
